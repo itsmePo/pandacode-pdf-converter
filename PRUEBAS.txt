@@ -1,0 +1,22 @@
+test_clean_name (test_converter.Tests.test_clean_name) ... ok
+test_duplicate_and_recursive (test_converter.Tests.test_duplicate_and_recursive) ... ok
+test_failed_merge (test_converter.Tests.test_failed_merge) ... invalid pdf header: b'corru'
+EOF marker not found
+EOF marker not found
+ok
+test_images (test_converter.Tests.test_images) ... ok
+test_individual_partial (test_converter.Tests.test_individual_partial) ... invalid pdf header: b'corru'
+EOF marker not found
+EOF marker not found
+ok
+test_merge_order (test_converter.Tests.test_merge_order) ... ok
+test_missing_office (test_converter.Tests.test_missing_office) ... ok
+test_no_overwrite (test_converter.Tests.test_no_overwrite) ... ok
+test_password (test_converter.Tests.test_password) ... ok
+test_real_office (test_converter.Tests.test_real_office) ... ok
+test_tiff (test_converter.Tests.test_tiff) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 29.253s
+
+OK

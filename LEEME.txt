@@ -1,0 +1,85 @@
+PANDACODE PDF CONVERTER
+======================
+Version 1.0 - Windows
+
+PRIMER USO (solo una vez, en Windows)
+1. Extrae TODO el ZIP en una carpeta normal (no lo abras desde dentro del ZIP).
+2. Haz doble clic en "1 - Preparar y crear EXE.bat".
+   El asistente comprueba Python y LibreOffice. Si faltan, te pregunta
+   si quieres instalarlos con WinGet. Necesita Internet para preparar el EXE.
+   Puede pedir permiso de administrador para instalar LibreOffice.
+3. Cuando termine, se abrira el conversor y la carpeta "dist".
+4. Copia "Pandacode PDF Converter.exe" donde quieras. Ese es el programa.
+   En otros ordenadores no hace falta Python, pero sí LibreOffice si
+   quieres convertir documentos Office. Para imagenes/PDF no hace falta.
+
+Normalmente, una vez hecho el paso 1, solo necesitas abrir el EXE.
+Tambien puedes abrir "2 - Abrir Pandacode.bat" desde esta carpeta.
+
+Si Windows no tiene WinGet o falla una descarga, instala Python 3.12
+(https://www.python.org/downloads/windows/) y LibreOffice
+(https://www.libreoffice.org/download/) desde sus webs oficiales y
+vuelve a ejecutar el asistente. Instala la version x64 en un Windows x64.
+El ejecutable creado localmente no incluye firma digital comercial;
+Windows puede mostrar avisos para programas desconocidos.
+
+USO DIARIO
+- Arrastra archivos o carpetas, o pulsa Añadir archivos/carpeta.
+- Puedes mezclar formatos. Las carpetas incluyen sus subcarpetas.
+- Si quieres un solo PDF, selecciona ese modo y usa Subir/Bajar para
+  colocar los archivos en el orden que quieras.
+- Pulsa Cambiar para elegir la carpeta de salida, o deja la predeterminada.
+- Pulsa Convertir a PDF y espera el resultado.
+- Doble clic en un archivo para ver su ruta completa y posibles errores.
+- Abre la carpeta de resultados desde el boton final.
+
+FORMATOS
+- Presentaciones: PPT, PPTX, PPTM, PPS, PPSX, PPSM, ODP, FODP, OTP, POT/POTX.
+- Textos: DOC, DOCX, DOCM, ODT, FODT, RTF, TXT, OTT, DOT/DOTX, HTML/HTM.
+- Hojas de calculo: XLS, XLSX, XLSM, XLSB, ODS, FODS, CSV/TSV, OTS, XLT/XLTX.
+- Dibujo: ODG, FODG.
+- Imagenes: JPG/JPEG, JFIF, PNG, BMP, TIFF, WEBP, GIF, ICO, PPM/PGM/PBM.
+- PDF: copia individual o incorporacion al PDF final.
+El soporte real depende de los filtros de LibreOffice y Pillow.
+Las imagenes se ajustan a paginas A4 sin recortar; GIF/TIFF multipagina
+se convierte en paginas por fotograma. No crea animaciones en PDF.
+
+SEGURIDAD Y LIMITACIONES
+No sube documentos a servidores ni necesita cuentas. La preparacion
+inicial necesita Internet para obtener dependencias. El conversor usa
+un perfil separado de LibreOffice con seguridad de macros muy alta.
+No abre los archivos originales en modo de edicion. Si el PDF final ya
+existe, crea otro con sufijo (1), (2), etc. Incluso si se añade un PDF
+existente, nunca lo sobrescribe. Si en modo combinado falla un archivo,
+no guarda un PDF incompleto. Puedes quitar ese archivo y reintentar.
+La fidelidad depende de LibreOffice, fuentes instaladas y los formatos.
+Una hoja Excel puede paginarse segun su configuracion de impresion.
+No convierte contraseñas, audios, videos ni formatos no enumerados.
+El conversor no es un aislamiento de seguridad para documentos hostiles.
+
+PORTABILIDAD
+Es un EXE de una pieza (creado con PyInstaller). LibreOffice no va dentro:
+se detecta si esta instalado, o se puede colocar una distribucion
+compatible de LibreOffice junto al EXE en:
+  LibreOffice\program\soffice.exe
+  LibreOfficePortable\App\libreoffice\program\soffice.exe
+No se ha probado la deteccion de todas las distribuciones portables.
+No copiar solo soffice.exe: necesita el resto del motor.
+
+PARA DESARROLLO
+app.py: interfaz en castellano, selector, arrastrar, ordenar y progreso.
+converter.py: conversion, PDF y proteccion de los archivos.
+test_converter.py: pruebas automaticas.
+requirements*.txt: bibliotecas gratuitas.
+.github/workflows/windows.yml: compilacion opcional en GitHub Actions
+si subes el codigo a un repositorio propio (no se ha publicado).
+Ejecuta python -m unittest -v tras instalar dependencias. La prueba real
+de Office requiere LibreOffice y python-docx, python-pptx, openpyxl.
+Resulta conveniente probar el EXE y drag & drop en Windows antes de repartir.
+
+ESTADO DE ESTA DISTRIBUCION
+Este ZIP contiene codigo y asistentes para generar el EXE en Windows.
+No incluye un EXE precompilado: el entorno de desarrollo es Linux.
+El motor se ha probado con LibreOffice real y pruebas automaticas;
+la interfaz grafica, arrastrar y soltar y asistentes de Windows no
+se han ejecutado en ese sistema. Consulta PRUEBAS.txt.

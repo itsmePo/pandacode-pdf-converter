@@ -1,0 +1,4 @@
+-r requirements-build.txt
+python-docx>=1.1,<2
+python-pptx>=1.0,<2
+openpyxl>=3.1,<4

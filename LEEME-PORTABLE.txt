@@ -1,0 +1,19 @@
+PANDACODE PDF CONVERTER — 1.0 BETA
+Windows 10/11 de 64 bits (x64)
+
+1. Extrae TODO el ZIP en una carpeta normal.
+2. Abre "Pandacode PDF Converter.exe".
+3. Arrastra los archivos, elige el tipo de PDF y pulsa Convertir.
+
+No muevas el EXE fuera de su carpeta si quieres conservar LibreOffice.
+No necesita instalar Python ni Office. En equipos sin las bibliotecas
+de Visual C++ puede ser necesario el redistribuible oficial de Microsoft.
+El EXE no tiene firma digital comercial. No desactives el antivirus;
+comprueba la procedencia y SHA256SUMS.txt antes de ejecutarlo.
+Esta es una beta: la comprobación manual en equipos reales sigue pendiente.
+
+Los originales no se sobrescriben. No hay cuentas ni telemetría añadida.
+El motor se ejecuta en el propio PC. No se garantiza fidelidad visual
+idéntica a Microsoft Office, ni que documentos hostiles sean seguros.
+Para impedir accesos externos provocados por documentos con enlaces,
+utiliza el programa sin conexión. No es un entorno aislado.

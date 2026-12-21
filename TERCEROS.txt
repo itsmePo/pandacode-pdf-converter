@@ -1,0 +1,17 @@
+Pandacode PDF Converter usa componentes de terceros sin afiliación con sus autores.
+
+LibreOffice 26.8.3.1 (The Document Foundation), MPL 2.0 y otras licencias:
+https://www.libreoffice.org/licenses/
+Conservamos los ficheros de licencia de la distribución oficial sin modificar.
+Código fuente correspondiente (core, dictionaries, help, translations):
+https://download.documentfoundation.org/libreoffice/src/26.8.3/
+Archivo de versiones: https://downloadarchive.documentfoundation.org/libreoffice/old/26.8.3.1/
+Alternativas y fuentes: https://www.libreoffice.org/download-other/
+
+Python: https://www.python.org/psf/license/
+Pillow: https://github.com/python-pillow/Pillow
+pypdf: https://github.com/py-pdf/pypdf
+tkinterdnd2 (y tkdnd): https://github.com/Eliav2/tkinterdnd2
+PyInstaller: https://github.com/pyinstaller/pyinstaller
+Sus licencias conservan sus propios términos. Consulta Licencias/ y
+los avisos incluidos en LibreOffice.

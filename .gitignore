@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+bundle/
+release/
+LibreOffice/
+*.spec
+smoke-test.txt
