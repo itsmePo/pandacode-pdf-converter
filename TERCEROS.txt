@@ -15,3 +15,5 @@ tkinterdnd2 (y tkdnd): https://github.com/Eliav2/tkinterdnd2
 PyInstaller: https://github.com/pyinstaller/pyinstaller
 Sus licencias conservan sus propios términos. Consulta Licencias/ y
 los avisos incluidos en LibreOffice.
+
+NSIS (instalador): https://nsis.sourceforge.io/License

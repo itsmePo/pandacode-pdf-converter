@@ -5,9 +5,10 @@ Convierte documentos Office, LibreOffice, imágenes y PDF en Windows, sin cuenta
 **[Descargas y versiones](https://github.com/itsmePo/pandacode-pdf-converter/releases)** · **[Página de descarga](https://itsmepo.github.io/pandacode-pdf-converter/)**
 
 ## Elige tu versión
+- **Instalador completo**: descarga el Setup cuando esté disponible. Instala el programa y LibreOffice incluido en tu perfil, con accesos en el escritorio y el menú Inicio y desinstalación desde Configuración de Windows. Sin administrador ni conexión necesaria durante la instalación. No modifica asociaciones ni añade servicios.
 - **Portable completa**: extrae todo el ZIP y abre el EXE; incluye LibreOffice. Windows 10/11 x64. Puede requerir Visual C++ en equipos que no lo tengan.
 - **Ligera**: EXE independiente para imágenes y PDF; para documentos, detecta LibreOffice instalado.
-- Las versiones aparecerán en Releases solo después de superar la compilación y el test portable de Windows. La primera es una beta; el test manual de interfaz sigue pendiente.
+- Las versiones aparecerán en Releases solo después de superar la compilación y las pruebas de Windows, incluido el instalador cuando esté disponible. La primera es una beta; el test manual de interfaz sigue pendiente.
 
 ## Uso
 1. Añade o arrastra archivos y carpetas.

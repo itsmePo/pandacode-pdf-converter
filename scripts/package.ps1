@@ -21,6 +21,15 @@ if ($process.ExitCode -ne 0 -or -not ((Get-Content $report -Raw) -match '^OK:'))
 # Use 7-Zip, installed on GitHub's Windows runner. Preserve nested files and names.
 & "$env:ProgramFiles\7-Zip\7z.exe" a -tzip -mx=5 (Join-Path $release 'Pandacode-PDF-Converter-Portable-x64.zip') "$portable"
 if ($LASTEXITCODE -ne 0) { throw 'No se pudo comprimir el portable' }
+# NSIS is preinstalled on the standard GitHub Windows runner.
+$nsis = Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe'
+if (-not (Test-Path -LiteralPath $nsis)) {
+  $nsis = (Get-Command makensis.exe -ErrorAction Stop).Source
+}
+$installer = Join-Path $release 'Pandacode-PDF-Converter-Setup-x64.exe'
+& $nsis '/V2' "/DBUNDLE=$portable" "/DOUTPUT=$installer" '/DVERSION=1.0.0-beta.4' (Join-Path $root 'installer\pandacode.nsi')
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $installer)) { throw 'No se pudo crear el instalador NSIS' }
+& "$root\scripts\test-installer.ps1" -Installer $installer
 Get-ChildItem $release -File | Sort-Object Name | ForEach-Object {
   "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
 } | Set-Content (Join-Path $release 'SHA256SUMS.txt') -Encoding ascii

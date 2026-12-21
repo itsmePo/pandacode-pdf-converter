@@ -30,6 +30,14 @@ for element_id, name, label in zip(("download-portable", "download-lite"), names
     source, count = re.subn(pattern, lambda m: m[1]+html.escape(asset["browser_download_url"])+m[2]+f"{label} · {asset['size']/1e6:.0f} MB"+m[3], source)
     if count != 1:
         raise SystemExit("Falta el botón: " + element_id)
+# Only display the installer after that release has actually published it.
+installer_name = "Pandacode-PDF-Converter-Setup-x64.exe"
+installer = assets.get(installer_name)
+if installer and installer.get("size", 0) > 0 and installer.get("browser_download_url") == f"https://github.com/{repo}/releases/download/{tag}/{installer_name}":
+    source, count = re.subn(r'(<a id="download-installer" class="[^"]+" href=")[^"]+(">)[^<]+(</a>)', lambda m: m[1]+html.escape(installer["browser_download_url"])+m[2]+f"Descargar instalador · {installer['size']/1e6:.0f} MB"+m[3], source)
+    if count != 1:
+        raise SystemExit("Falta el botón de instalador")
+    source = source.replace('<article id="installer-card" hidden>', '<article id="installer-card">', 1)
 version = match[1] + (f" beta {match[2]}" if match[2] else "")
 source, count = re.subn(r'(<span id="download-version">)[^<]+(</span>)', lambda m: m[1]+"Versión "+version+m[2], source)
 if count != 1:

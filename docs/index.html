@@ -9,6 +9,8 @@
   <style>
     .brand {appearance:none;background:none;border:0;padding:0;color:inherit;font:inherit;font-size:20px;font-weight:800;cursor:pointer;text-align:left}
     .brand:focus-visible {outline:2px solid var(--blue);outline-offset:5px;border-radius:4px}
+    .downloads [hidden] {display:none!important}
+    .downloads {grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
     .formats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
     .format {background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
     .format:last-child {grid-column:1/-1}
@@ -37,6 +39,12 @@
     <h1>Todos tus archivos.<br><span>Un PDF.</span></h1>
     <p>Convierte documentos de Microsoft Office, LibreOffice y OpenOffice, fotos e imágenes. Une varios PDF o mezcla todos estos archivos en un solo documento. Gratis, sin cuentas y desde tu propio ordenador.</p>
     <div class="downloads">
+      <article id="installer-card" hidden>
+        <h2>Instalación completa</h2>
+        <p>Instala Pandacode con LibreOffice incluido. Tendrás un acceso directo en el escritorio y el menú Inicio; sin permisos de administrador.</p>
+        <a id="download-installer" class="button" href="#">Descargar instalador</a>
+        <span class="filename">Pandacode-PDF-Converter-Setup-x64.exe</span>
+      </article>
       <article>
         <h2>Versión portable</h2>
         <p>Incluye el motor de LibreOffice. No necesitas instalar una suite ofimática: extrae todo el ZIP y abre el programa.</p>
