@@ -31,8 +31,11 @@ class App:
             self.root = tk.Tk()
             self.dnd = False
         self.root.title("Pandacode PDF Converter")
-        self.root.geometry("850x720")
-        self.root.minsize(630, 640)
+        # Leave room for the Windows taskbar and title bar at small resolutions.
+        width = min(850, max(320, self.root.winfo_screenwidth() - 40))
+        height = min(650, max(260, self.root.winfo_screenheight() - 100))
+        self.root.geometry(f"{width}x{height}")
+        self.root.minsize(min(560, width), min(420, height))
         self.root.configure(bg=BG)
         self.files: list[Path] = []
         self.details: dict[int, str] = {}
@@ -58,20 +61,38 @@ class App:
         style.configure(".", font=("Segoe UI", 10), background=BG, foreground=INK)
         style.configure("TFrame", background=BG)
         style.configure("TLabel", background=BG)
-        style.configure("Title.TLabel", font=("Segoe UI", 23, "bold"), foreground=INK)
+        style.configure("Title.TLabel", font=("Segoe UI", 20, "bold"), foreground=INK)
         style.configure("Muted.TLabel", foreground=MUTED)
-        style.configure("TButton", padding=(9,7), background="#ffffff")
-        style.configure("Primary.TButton", font=("Segoe UI", 12, "bold"), padding=12, background=BLUE, foreground="white")
+        style.configure("TButton", padding=(8,5), background="#ffffff")
+        style.configure("Primary.TButton", font=("Segoe UI", 12, "bold"), padding=8, background=BLUE, foreground="white")
         style.map("Primary.TButton", background=[("disabled","#9aa8c2"),("active","#1947ac")], foreground=[("disabled","#ffffff")])
-        style.configure("Treeview", rowheight=31, fieldbackground="white", background="white")
+        style.configure("Treeview", rowheight=25, fieldbackground="white", background="white")
         style.configure("Treeview.Heading", font=("Segoe UI",10,"bold"), background="#e6ebf4")
         style.map("Treeview", background=[("selected","#dce8ff")], foreground=[("selected",INK)])
         style.configure("Horizontal.TProgressbar", background=BLUE, troughcolor="#e1e6ef")
-        main = ttk.Frame(self.root, padding=20)
+        # Allocate the fixed action strip before the variable-height content.
+        # The primary action cannot be pushed below the viewport by a long list.
+        header = ttk.Frame(self.root, padding=(12, 10, 12, 0))
+        header.pack(side="top", fill="x")
+        ttk.Label(header, text="Pandacode PDF Converter", style="Title.TLabel").pack(anchor="w")
+        actions = ttk.Frame(header)
+        actions.pack(fill="x", pady=(5, 6))
+        self.convert_button = ttk.Button(actions, text="Convertir a PDF", style="Primary.TButton", command=self.start)
+        self.convert_button.pack(side="left", fill="x", expand=True)
+        self.open_button = ttk.Button(actions, text="Abrir resultados", command=self.open_results, state="disabled")
+        self.open_button.pack(side="right", padx=(6, 0), fill="y")
+        self.root.bind("<Control-Return>", lambda _: self.start() if not self.busy else None)
+
+        # Status is also allocated before the body, at the opposite edge.
+        footer = ttk.Frame(self.root, padding=(12, 2, 12, 10))
+        footer.pack(side="bottom", fill="x")
+        ttk.Label(footer, textvariable=self.summary, style="Muted.TLabel", wraplength=510).pack(anchor="w")
+        self.bar = ttk.Progressbar(footer, mode="determinate", maximum=100)
+        self.bar.pack(fill="x", pady=(3, 0))
+
+        main = ttk.Frame(self.root, padding=(12, 2, 12, 2))
         main.pack(fill="both", expand=True)
-        ttk.Label(main, text="Pandacode PDF Converter", style="Title.TLabel").pack(anchor="w")
-        ttk.Label(main, text="Documentos, presentaciones, imágenes y PDF. Todo en tu ordenador.", style="Muted.TLabel", wraplength=650).pack(anchor="w", pady=(1,12))
-        drop = tk.Label(main, text="＋  Arrastra archivos o carpetas aquí" if self.dnd else "＋  Selecciona archivos o carpetas", bg="#e8efff", fg=BLUE, font=("Segoe UI",13,"bold"), pady=17, cursor="hand2")
+        drop = tk.Label(main, text="＋  Arrastra archivos o carpetas aquí" if self.dnd else "＋  Selecciona archivos o carpetas", bg="#e8efff", fg=BLUE, font=("Segoe UI",13,"bold"), pady=8, cursor="hand2")
         drop.pack(fill="x")
         drop.bind("<Button-1>", lambda _: self.add_files())
         if self.dnd:
@@ -79,7 +100,7 @@ class App:
                 widget.drop_target_register(DND_FILES)
                 widget.dnd_bind("<<Drop>>", self.drop_files)
         controls = ttk.Frame(main)
-        controls.pack(fill="x", pady=(8,8))
+        controls.pack(fill="x", pady=(5,5))
         self.buttons = []
         def btn(parent, text, cmd):
             b = ttk.Button(parent, text=text, command=cmd)
@@ -91,8 +112,8 @@ class App:
         btn(controls, "Quitar", self.remove)
         btn(controls, "Vaciar", self.clear)
         listing = ttk.Frame(main)
-        listing.pack(fill="both", expand=True)
-        self.tree = ttk.Treeview(listing, columns=("name","status"), show="headings", selectmode="extended", height=5)
+        # Pack settings before allocating the remaining height to the list.
+        self.tree = ttk.Treeview(listing, columns=("name","status"), show="headings", selectmode="extended", height=3)
         self.tree.heading("name", text="Archivo (en orden)")
         self.tree.heading("status", text="Estado")
         self.tree.column("name", width=450, minwidth=170, stretch=True)
@@ -110,34 +131,30 @@ class App:
             b = ttk.Button(moves, text=label, command=lambda d=direction:self.move(d))
             b.pack(fill="x", pady=(0,5))
             self.buttons.append(b)
-        ttk.Label(main, textvariable=self.summary, style="Muted.TLabel", wraplength=740).pack(anchor="w", pady=(5,8))
-        ttk.Separator(main).pack(fill="x")
-        ttk.Label(main, text="Resultado", font=("Segoe UI",11,"bold")).pack(anchor="w", pady=(8,3))
-        self.individual = ttk.Radiobutton(main, text="Un PDF por archivo", value="individual", variable=self.mode, command=self.update_mode)
+        settings = ttk.Frame(main)
+        settings.pack(side="bottom", fill="x", pady=(5, 0))
+        ttk.Separator(settings).pack(fill="x")
+        ttk.Label(settings, text="Resultado", font=("Segoe UI",11,"bold")).pack(anchor="w", pady=(3,1))
+        self.individual = ttk.Radiobutton(settings, text="Un PDF por archivo", value="individual", variable=self.mode, command=self.update_mode)
         self.individual.pack(anchor="w")
-        self.merged = ttk.Radiobutton(main, text="Un único PDF con todos los archivos", value="merged", variable=self.mode, command=self.update_mode)
+        self.merged = ttk.Radiobutton(settings, text="Un único PDF con todos los archivos", value="merged", variable=self.mode, command=self.update_mode)
         self.merged.pack(anchor="w")
-        namerow = ttk.Frame(main)
-        namerow.pack(fill="x", pady=(3,8))
+        namerow = ttk.Frame(settings)
+        namerow.pack(fill="x", pady=(2,4))
         ttk.Label(namerow, text="Nombre del PDF: ").pack(side="left")
         self.name_entry = ttk.Entry(namerow, textvariable=self.name)
         self.name_entry.pack(side="left", fill="x", expand=True)
-        folder = ttk.Frame(main)
-        folder.pack(fill="x", pady=(0,8))
+        folder = ttk.Frame(settings)
+        folder.pack(fill="x", pady=(0,4))
         ttk.Label(folder,text="Guardar en: ").pack(side="left")
-        ttk.Label(folder,textvariable=self.destination_text, style="Muted.TLabel", wraplength=315).pack(side="left",fill="x",expand=True)
-        btn(folder,"Cambiar",self.pick_destination)
+        ttk.Label(folder,textvariable=self.destination_text, style="Muted.TLabel", wraplength=255).pack(side="left",fill="x",expand=True)
+        self.destination_button = btn(folder,"Cambiar",self.pick_destination)
         btn(folder,"Originales",self.reset_destination)
-        office_row = ttk.Frame(main)
+        office_row = ttk.Frame(settings)
         office_row.pack(fill="x")
-        ttk.Label(office_row,textvariable=self.office_text,style="Muted.TLabel",wraplength=460).pack(side="left")
+        ttk.Label(office_row,textvariable=self.office_text,style="Muted.TLabel",wraplength=300).pack(side="left")
         btn(office_row,"Comprobar motor",self.refresh_office)
-        self.bar = ttk.Progressbar(main, mode="determinate", maximum=100)
-        self.bar.pack(fill="x", pady=(8,5))
-        self.convert_button = ttk.Button(main,text="Convertir a PDF",style="Primary.TButton",command=self.start)
-        self.convert_button.pack(fill="x")
-        self.open_button = ttk.Button(main,text="Abrir carpeta de resultados",command=self.open_results,state="disabled")
-        self.open_button.pack(fill="x", pady=(5,0))
+        listing.pack(fill="both", expand=True)
         self.update_mode()
         if self.dnd:
             self.tree.drop_target_register(DND_FILES)
@@ -243,6 +260,8 @@ class App:
         self.update_mode()
 
     def start(self):
+        if self.busy:
+            return
         if not self.files:
             messagebox.showinfo("Añade archivos","Primero selecciona uno o varios archivos.")
             return
@@ -331,6 +350,20 @@ def self_test(report: Path, require_office: bool = False) -> int:
     app = None
     try:
         app = App()
+        # Exercise the actual mapped GUI at a small and a normal window size.
+        # A previous beta rendered the conversion action below the client area.
+        for width, height in ((640, 480), (800, 600)):
+            app.root.geometry(f"{width}x{height}+0+0")
+            app.root.update()
+            root = app.root
+            for widget in (app.convert_button, app.open_button, app.destination_button):
+                if not widget.winfo_ismapped():
+                    raise RuntimeError(f"Control oculto a {width}x{height}: {widget.cget('text')}")
+                x = widget.winfo_rootx() - root.winfo_rootx()
+                y = widget.winfo_rooty() - root.winfo_rooty()
+                if not (x >= 0 and y >= 0 and x + widget.winfo_width() <= root.winfo_width()
+                        and y + widget.winfo_height() <= root.winfo_height()):
+                    raise RuntimeError(f"Control recortado a {width}x{height}: {widget.cget('text')}")
         app.root.withdraw()
         if not app.dnd:
             raise RuntimeError("TkinterDnD no disponible")
@@ -356,7 +389,7 @@ def self_test(report: Path, require_office: bool = False) -> int:
                 raise RuntimeError("Número de páginas incorrecto")
             if require_office and "Pandacode prueba portable" not in pages[-1].extract_text():
                 raise RuntimeError("Contenido de LibreOffice incorrecto")
-        report.write_text("OK: interfaz, DnD, PDF, imagen" + (", LibreOffice incluido" if require_office else ""), encoding="utf-8")
+        report.write_text("OK: interfaz 640x480 y 800x600, DnD, PDF, imagen" + (", LibreOffice incluido" if require_office else ""), encoding="utf-8")
         return 0
     except Exception:
         report.write_text(traceback.format_exc(), encoding="utf-8")
