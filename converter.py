@@ -13,7 +13,12 @@ from typing import Callable, Iterable
 from PIL import Image, ImageOps, ImageSequence
 from pypdf import PdfReader, PdfWriter
 
-OFFICE = frozenset(".ppt .pptx .pptm .pps .ppsx .ppsm .odp .fodp .doc .docx .docm .odt .fodt .rtf .txt .xls .xlsx .xlsm .xlsb .ods .fods .csv .tsv .html .htm .odg .fodg .ott .ots .otp .dot .dotx .pot .potx .xlt .xltx".split())
+# Microsoft Office (including 365), modern ODF and legacy OpenOffice/StarOffice.
+PRESENTATIONS = frozenset(".ppt .pptx .pptm .pps .ppsx .ppsm .pot .potx .potm .odp .fodp .otp .sxi .sti".split())
+DOCUMENTS = frozenset(".doc .docx .docm .dot .dotx .dotm .odt .fodt .ott .sxw .stw .rtf .txt .html .htm".split())
+SPREADSHEETS = frozenset(".xls .xlsx .xlsm .xlsb .xlt .xltx .xltm .ods .fods .ots .sxc .stc .csv .tsv".split())
+DRAWINGS = frozenset(".odg .fodg .otg .sxd .std".split())
+OFFICE = PRESENTATIONS | DOCUMENTS | SPREADSHEETS | DRAWINGS
 IMAGES = frozenset(".jpg .jpeg .jfif .png .bmp .tif .tiff .webp .gif .ico .ppm .pgm .pbm".split())
 SUPPORTED = OFFICE | IMAGES | {".pdf"}
 

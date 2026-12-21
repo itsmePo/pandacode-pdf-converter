@@ -1,6 +1,6 @@
 PANDACODE PDF CONVERTER
 ======================
-Version 1.0 - Windows
+Version 1.0 beta - Windows
 
 PRIMER USO (solo una vez, en Windows)
 1. Extrae TODO el ZIP en una carpeta normal (no lo abras desde dentro del ZIP).
@@ -34,10 +34,10 @@ USO DIARIO
 - Abre la carpeta de resultados desde el boton final.
 
 FORMATOS
-- Presentaciones: PPT, PPTX, PPTM, PPS, PPSX, PPSM, ODP, FODP, OTP, POT/POTX.
-- Textos: DOC, DOCX, DOCM, ODT, FODT, RTF, TXT, OTT, DOT/DOTX, HTML/HTM.
-- Hojas de calculo: XLS, XLSX, XLSM, XLSB, ODS, FODS, CSV/TSV, OTS, XLT/XLTX.
-- Dibujo: ODG, FODG.
+- Presentaciones: PPT, PPTX, PPTM, PPS, PPSX, PPSM, POT, POTX, POTM, ODP, FODP, OTP, SXI, STI.
+- Textos: DOC, DOCX, DOCM, ODT, FODT, RTF, TXT, OTT, DOT/DOTX/DOTM, SXW, STW, HTML/HTM.
+- Hojas de calculo: XLS, XLSX, XLSM, XLSB, ODS, FODS, CSV/TSV, OTS, XLT/XLTX/XLTM, SXC, STC.
+- Dibujo: ODG, FODG, OTG, SXD, STD.
 - Imagenes: JPG/JPEG, JFIF, PNG, BMP, TIFF, WEBP, GIF, ICO, PPM/PGM/PBM.
 - PDF: copia individual o incorporacion al PDF final.
 El soporte real depende de los filtros de LibreOffice y Pillow.
@@ -55,6 +55,8 @@ no guarda un PDF incompleto. Puedes quitar ese archivo y reintentar.
 La fidelidad depende de LibreOffice, fuentes instaladas y los formatos.
 Una hoja Excel puede paginarse segun su configuracion de impresion.
 No convierte contraseñas, audios, videos ni formatos no enumerados.
+Las presentaciones se convierten en páginas estáticas sin animación,
+macros ni vídeo interactivo. No necesita Microsoft 365 ni Office.
 El conversor no es un aislamiento de seguridad para documentos hostiles.
 
 PORTABILIDAD
@@ -72,7 +74,7 @@ converter.py: conversion, PDF y proteccion de los archivos.
 test_converter.py: pruebas automaticas.
 requirements*.txt: bibliotecas gratuitas.
 .github/workflows/windows.yml: compilacion opcional en GitHub Actions
-si subes el codigo a un repositorio propio (no se ha publicado).
+en el repositorio público. La versión distribuida se valida en Windows.
 Ejecuta python -m unittest -v tras instalar dependencias. La prueba real
 de Office requiere LibreOffice y python-docx, python-pptx, openpyxl.
 Resulta conveniente probar el EXE y drag & drop en Windows antes de repartir.

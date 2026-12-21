@@ -50,13 +50,13 @@ jobs:
         with:
           name: Pandacode-Windows-x64
           path: release
-      - name: Publicar beta inicial (sin sobrescribir versiones)
+      - name: Publicar beta 2 (sin sobrescribir versiones)
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view v1.0.0-beta.1 >/dev/null 2>&1; then
+          if gh release view v1.0.0-beta.2 >/dev/null 2>&1; then
             echo "La beta ya existe. Artefacto disponible en Actions."
           else
-            gh release create v1.0.0-beta.1 release/* --target "${{ github.sha }}" --prerelease --title "Pandacode PDF Converter 1.0 beta 1" --notes "Windows x64. Beta: pruebas automatizadas superadas; pendiente prueba manual en un PC real. ZIP completo con LibreOffice, EXE ligero y SHA256SUMS. Extrae todo el ZIP antes de abrir el programa."
+            gh release create v1.0.0-beta.2 release/* --target "${{ github.sha }}" --prerelease --title "Pandacode PDF Converter 1.0 beta 2" --notes "Windows x64. Beta: pruebas automatizadas superadas; pendiente prueba manual en un PC real. ZIP completo con LibreOffice, EXE ligero y SHA256SUMS. Extrae todo el ZIP antes de abrir el programa."
           fi
